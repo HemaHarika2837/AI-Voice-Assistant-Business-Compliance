@@ -1,0 +1,21 @@
+[theme]
+base = "light"
+primaryColor = "#4F46E5"
+backgroundColor = "#F8FAFC"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#0F172A"
+borderColor = "#E2E8F0"
+baseRadius = "medium"
+
+[server]
+# Receipts are validated in code (MAX_UPLOAD_MB); this is the hard server cap.
+maxUploadSize = 50
+headless = true
+# Only reachable from this computer - receipts and business data stay private.
+address = "localhost"
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
