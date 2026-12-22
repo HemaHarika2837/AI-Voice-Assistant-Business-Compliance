@@ -1,0 +1,41 @@
+id,category,question,expected_outcome,expected_rate
+1,old_period,What GST should I have charged on shampoo sold on 10 August 2025?,answered,18
+2,old_period,"I billed a customer for an air conditioner on 5 July 2025, what was the tax rate?",answered,28
+3,old_period,gst rate for cheese on 01/09/2025,answered,12
+4,old_period,How much GST on cement supplied in June 2025?,answered,28
+5,old_period,what was the gst on umbrellas on 21 september 2025,answered,12
+6,old_period,Which rate applied to a bicycle we sold on 2025-08-15?,answered,12
+7,old_period,tax on toothpaste invoiced 3rd May 2025,answered,18
+8,old_period,GST percentage for erasers in March 2025,answered,5
+9,new_period,What is the GST rate on shampoo for a sale on 5 October 2025?,answered,5
+10,new_period,gst on television sets on 22 september 2025,answered,18
+11,new_period,How much tax on a tractor delivered on 12/12/2025?,answered,5
+12,new_period,rate for paneer on 1 November 2025,answered,0
+13,new_period,What GST do I charge on coal supplied on 10 October 2025?,answered,18
+14,new_period,notebooks sold on 30 September 2025 gst rate,answered,0
+15,new_period,gst on ice cream billed on 2 Jan 2026,answered,5
+16,new_period,What rate applies to a yacht sold on 15 January 2026?,answered,40
+17,section14,"I delivered cement on 18 September 2025, invoiced on 25 September 2025 and got paid on 30 September 2025. Which GST rate applies?",answered,18
+18,section14,"Shampoo was supplied on 15 Sep 2025, the invoice was issued on 16 Sep 2025 and payment came on 5 Oct 2025. What rate?",answered,18
+19,section14,"The customer paid on 10 September 2025 for an air conditioner, we delivered it on 26 September 2025 and raised the invoice on 26 September 2025. GST rate?",answered,18
+20,section14,"TV: advance received 12 Sep 2025, invoice dated 14 Sep 2025, delivered 28 Sep 2025. Which rate applies?",answered,28
+21,section14,"We sold butter on 20 September 2025, were paid on 20 September 2025 and billed on 24 September 2025. What rate should be charged?",answered,12
+22,section14,"Invoice for a dishwasher was made on 19 September 2025, delivery was on 23 September 2025 and payment on 24 September 2025. What GST rate?",answered,18
+23,section14,"Which rate applies if the bicycle was delivered on 21/09/2025, billed on 22/09/2025 and paid for on 23/09/2025?",answered,5
+24,section14,"Chocolate supplied 1 Sep 2025, billed 23 Sep 2025, payment received 3 Sep 2025, gst rate?",answered,18
+25,insufficient,"I delivered cement on 18 September 2025 and invoiced on 25 September 2025. Which rate applies?",need_date,
+26,insufficient,"Invoice for a TV is dated 20 Sep 2025 but the customer paid on 1 Oct 2025, what GST rate?",need_date,
+27,insufficient,What was the GST rate on shampoo in September 2025?,need_date,
+28,insufficient,GST rate on butter sold on 15 September?,need_date,
+29,insufficient,What is the GST rate on a motorcycle sold on 1 October 2025?,need_product,
+30,insufficient,What GST rate applies to shoes sold on 10 August 2025?,need_product,
+31,not_covered,What was the GST rate on a laptop on 1 August 2025?,not_covered,
+32,not_covered,GST rate on cigarettes sold on 1 October 2025,not_covered,
+33,not_covered,What was the GST rate on cement on 5 March 2019?,not_covered,
+34,not_covered,gst on washing machine sold on 3 October 2025,not_covered,
+35,no_date,What is the GST rate on soap?,both_rates,5
+36,no_date,How much GST on pencils?,both_rates,0
+37,other_topic,When is GSTR-3B for August 2025 due?,none,
+38,other_topic,What is the difference between CGST and IGST?,none,
+39,other_topic,What details must a tax invoice contain?,none,
+40,other_topic,Who needs to register for GST?,none,
