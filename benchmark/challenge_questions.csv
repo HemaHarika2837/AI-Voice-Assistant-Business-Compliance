@@ -1,0 +1,41 @@
+id,category,question,expected_outcome,expected_rate
+1,old_period,we sold some leather handbags on 4 august 2025 what gst rate was that,answered,12
+2,old_period,rate of tax for dates and figs bought on 11 July 2025,answered,12
+3,old_period,what was the gst for marble blocks on 2 june 2025,answered,12
+4,old_period,playing cards sold 9 April 2025 gst rate please,answered,12
+5,old_period,gst rate of malt on 20 feb 2025,answered,18
+6,old_period,um what was the gst rate on like hair oil when I sold it on the 14th of August 2025,answered,18
+7,old_period,I need to issue a credit note for pistachios sold on 30 August 2025. Which GST rate should I use?,answered,12
+8,old_period,spark ignition engine gst rate on 1 july 2025,answered,28
+9,new_period,gst rate for candles sold on 14 november 2025,answered,5
+10,new_period,what gst applies on carpets sold on 3 dec 2025,answered,5
+11,new_period,rate on diabetic foods sold on 9 October 2025,answered,5
+12,new_period,tractor tyres sold 10 oct 2025 gst rate,answered,5
+13,new_period,what's the tax on revolvers sold on 5 november 2025,answered,40
+14,new_period,gst rate on kraft paper supplied on 25 october 2025,answered,18
+15,new_period,brass musical instruments? gst rate for musical instruments sold 1 oct 2025,answered,5
+16,new_period,gst for feeding bottles on 6 january 2026,answered,5
+17,section14,goods were cement. delivery happened 10 September 2025. bill was raised only on 28 September 2025. the money had already come on 8 September 2025. gst rate?,answered,28
+18,section14,my client paid me in advance on 5 September 2025 for carpets; I shipped them on 25 September 2025 with the invoice dated 25 September 2025. which gst rate applies?,answered,5
+19,section14,"supply date 19/09/2025, invoice date 23/09/2025, payment date 19/09/2025, item shampoo, what rate",answered,18
+20,section14,"On 24 September 2025 we delivered a dishwasher. The invoice went out on 18 September 2025 and payment arrived on 17 September 2025. What rate of GST?",answered,28
+21,section14,"cheese: invoiced on 26 Sep 2025, delivered on 20 Sep 2025, paid 27 Sep 2025. gst rate?",answered,5
+22,section14,"which gst rate if TV sold on 15 Sep 2025, billed the same day, and paid on 10 Oct 2025",answered,28
+23,section14,"We received payment for umbrellas on 23 September 2025, the bill is from 20 September 2025 and we supplied them on 22 September 2025. rate?",answered,5
+24,section14,"bicycle delivery 23 Sep 2025, payment 20 Sep 2025, bill 21 Sep 2025, gst rate?",answered,12
+25,insufficient,gst rate on carpets if I was paid on 20 September 2025 and delivered on 25 September 2025,need_date,
+26,insufficient,what gst rate for cheese sold in sept 2025,need_date,
+27,insufficient,gst rate for a car sold on 5 december 2025,need_product,
+28,insufficient,rate on candles sold on 5th October,need_date,
+29,insufficient,gst rate on a shirt sold on 1 november 2025,need_product,
+30,not_covered,gst rate on pan masala on 1 october 2025,not_covered,
+31,not_covered,what was the gst rate on a refrigerator on 2 march 2025,not_covered,
+32,not_covered,gst rate on plastic chairs sold on 5 october 2025,not_covered,
+33,not_covered,rate on office software on 1 august 2025,not_covered,
+34,not_covered,what was the gst rate on butter on 1 july 2018,not_covered,
+35,no_date,gst rate for walnuts and almonds,both_rates,5
+36,no_date,what percent gst is on musical instruments,both_rates,5
+37,other_topic,Is e-way bill needed for goods worth 60000?,none,
+38,other_topic,What happens if I pay GST late?,none,
+39,other_topic,Can I claim input tax credit on a car?,none,
+40,other_topic,What is the composition scheme tax rate for small traders?,none,
