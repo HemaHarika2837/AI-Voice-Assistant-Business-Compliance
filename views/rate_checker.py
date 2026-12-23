@@ -60,6 +60,7 @@ with m[2]:
 with m[3]:
     metric_card("Error if wrong rate used", f"₹{format_inr(abs(tax - wrong))}", f"{pct(other)} instead of {pct(rate)}")
 
+st.write("")
 st.markdown(f"**Rule used:** CGST Act, Section {result.clause}" if result.clause[0].isdigit()
             else f"**Rule used:** {result.clause}")
 if result.needs_review:

@@ -2,14 +2,71 @@
 
 How to explain ComplyVoice in a technical interview.
 
-## 30-second pitch
+## How to open (30 seconds)
 
-> "ComplyVoice is a Streamlit app that helps small Indian businesses with GST compliance.
-> Users can ask questions by voice or text; the app transcribes speech, routes each
-> question to either an exact Python GST calculator, a curated knowledge base, or Google
-> Gemini, and labels every answer by its source. It also manages filing reminders and
-> receipt uploads in SQLite. It's layered — UI, services, persistence — works fully
-> offline without an API key, and has 136 pytest tests including headless UI tests."
+> "On 22 September 2025 India changed GST rates on hundreds of goods. Suppose a shop took an
+> advance and invoiced a TV before that date but delivered it after. Is it 28% or 18%? An assistant
+> that only knows today's rate says 18%. Under Section 14 the answer is 28%.
+> I built a voice assistant that gets this right. On 46 dated questions it got 45
+> correct and none wrong, while always using today's rate got 23 wrong. When a date is
+> missing, it asks instead of guessing."
+
+Then stop and let them ask. The rest of the app (calculator, reminders, receipts) is
+supporting detail.
+
+## Two-minute version
+
+1. **Problem:** the right tax rate depends on when the sale happened, not on today's date.
+2. **Existing work:** papers on French and German law show assistants fetch the current law for old
+   cases. The closest Indian tool I found is a form, with no plain-language questions or published test.
+3. **What I built:** 388 goods with old and new rates from the official release, a parser for
+   products and dates, and Section 14 as ordinary code. The language model never picks a rate.
+4. **Result:** 45 of 46 correct, 0 wrong, 1 declined.
+5. **Honest limit:** I wrote the test questions myself. The next step is questions from accountants.
+
+## Questions about the date-aware engine
+
+**Q: What is Section 14 in simple words?**
+Look at three dates: supply, invoice and payment. Whichever side of the rate change has at least
+two of them wins. I coded each legal clause, then tested that all 343 date combinations agree
+with this shortcut.
+
+**Q: Isn't this just if-else? Where is the AI?**
+The rate decision is rules on purpose, because tax law is a rule and must be explainable. The AI parts are
+speech recognition and Gemini for open questions. Knowing where not to use a model is the
+design decision.
+
+**Q: Why not give the table to the LLM (RAG)?**
+Ordinary retrieval finds text that looks similar, and old and new versions look almost the same. One 2026 paper
+found it picked the date-applicable version 0% of the time. Filtering by date fixes that, and then
+the final choice is a rule, so I don't need a model for it.
+
+**Q: Did you compare with ChatGPT or Gemini?**
+No. I compared with two simpler methods on the same data. I don't claim to beat an LLM.
+
+**Q: You wrote the tests yourself. Isn't 45 of 46 biased?**
+Yes, partly. I froze the questions before running them and kept the first-run scores. The harder set
+scored 33 of 40 at first. Three of my labels were wrong, and it exposed a real bug: pan masala was marked as changed when its
+change had been postponed. The 45 is after fixes.
+
+**Q: How do you find the product in a sentence?**
+Common names map to official descriptions. Otherwise I score word overlap, giving rare words more
+weight, and require a full item name. Before that rule, "chairs" matched an X-ray machine row.
+
+**Q: Why is declining a feature?**
+A wrong rate means tax, interest or a wrong credit note. "Tell me the payment date" costs one more
+question. So I count wrong and declined separately.
+
+**Q: What if speech recognition mishears?**
+In my three-clip test it heard "shampoo" as "Jammu". The engine gave no rate. The screen shows what was
+heard, and there is a form for entering the dates.
+
+**Q: What about Notification 66/2017?**
+For goods, most suppliers pay tax based on the invoice, not the advance. When the payment date
+decides the result, the app warns the user and suggests a CA. I am not a tax expert, so I flag it.
+
+**Q: What if rates change again?**
+Today there are two versions per item. I would store a start and end date per version and pick by time of supply.
 
 ## How each module works
 
@@ -45,10 +102,11 @@ the best matches above a threshold.
 
 **`ai_service.py`** — the routing brain:
 1. calculation → exact calculator;
-2. retrieve top curated entries;
-3. if Gemini is configured, send a system prompt (rules + retrieved notes) and the last
+2. product rate question → dated rate table (see above);
+3. retrieve top curated entries;
+4. if Gemini is configured, send a system prompt (rules + retrieved notes) and the last
    6 messages → "AI-generated";
-4. if Gemini is missing or raises → return the curated entry with a notice.
+5. if Gemini is missing or raises → return the curated entry with a notice.
 Gemini is behind a `TextGenerator` protocol, so tests inject a fake.
 
 **`voice_service.py`** — `transcribe()` reads WAV bytes with `speech_recognition.AudioFile`

@@ -119,6 +119,12 @@ def main():
     for name, system in SYSTEMS.items():
         print(f"   {name:<14}{sum(bool(system(r['question'])[1]) for r in unanswerable)}")
 
+    goods = (ROOT / "benchmark" / "unlisted_goods.txt").read_text(encoding="utf-8").split("\n")
+    goods = [g.strip() for g in goods if g.strip()]
+    print(f"\nEveryday goods that are not in the list ({len(goods)}): number given a rate anyway")
+    for name, system in SYSTEMS.items():
+        print(f"   {name:<14}{sum(bool(system(f'What was the GST rate on {g} sold on 10 August 2025?')[1]) for g in goods)}")
+
     total, right, missed, wrong = matcher_coverage()
     print(f"\nProduct matching over all {total} changed rows: {right} right rates, {missed} declined/ambiguous, {wrong} wrong")
 

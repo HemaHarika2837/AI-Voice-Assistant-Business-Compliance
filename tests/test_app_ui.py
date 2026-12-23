@@ -6,6 +6,7 @@ interactions (calculator, adding a reminder, chatting) are exercised.
 
 from __future__ import annotations
 
+from datetime import date
 from pathlib import Path
 
 import pytest
@@ -92,3 +93,15 @@ def test_chat_text_question_gets_labelled_answer(ui_env):
     at.chat_input[0].set_value("What is reverse charge?").run()
     text = " ".join(m.value for m in at.markdown)
     assert "Curated reference" in text and "Reverse Charge" in text
+
+
+def test_rate_checker_applies_section_14(ui_env):
+    at = _app()
+    at.run()
+    at.switch_page("views/rate_checker.py").run()
+    text = " ".join(m.value for m in at.markdown)
+    assert "14(a)(i)" in text and "₹500.00" in text and "₹1,300.00" in text
+    at.date_input(key="rc_payment").set_value(date(2025, 9, 19)).run()
+    text = " ".join(m.value for m in at.markdown)
+    assert "14(a)(iii)" in text and "₹1,800.00" in text
+    assert not at.exception

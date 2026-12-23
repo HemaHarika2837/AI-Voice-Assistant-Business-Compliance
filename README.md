@@ -10,7 +10,7 @@ and organise **expense receipts** — built with Python, Streamlit, SQLite and G
 
 ![Python](https://img.shields.io/badge/python-3.11-blue)
 ![Streamlit](https://img.shields.io/badge/streamlit-1.68-ff4b4b)
-![Tests](https://img.shields.io/badge/tests-136%20passing-brightgreen)
+![Tests](https://img.shields.io/badge/tests-245%20passing-brightgreen)
 ![SQLite](https://img.shields.io/badge/database-SQLite-003b57)
 
 ---
@@ -26,6 +26,17 @@ and organise **expense receipts** — built with Python, Streamlit, SQLite and G
 - **Works without an API key** (offline mode) and degrades gracefully on API errors,
   quota limits or network failures, with a clear notice.
 - Persistent conversation history (restored after restart), new/clear conversation.
+
+**📅 Date-aware GST rates** (the part existing assistants miss)
+- GST rates changed on 22 Sep 2025. Ask *"TV: advance received 12 Sep 2025, invoice dated
+  14 Sep 2025, delivered 28 Sep 2025. Which rate applies?"* and it applies Section 14 of the
+  CGST Act: **28%**, not today's 18%.
+- 388 goods with old and new rates, extracted from the official release.
+- On 46 dated questions: **45 correct, 0 wrong, 1 declined**. Always using today's rate: 22 correct, 23 wrong.
+- It asks for a missing date instead of guessing. The AI never chooses a rate.
+- Method, first-run scores and limits: [docs/RELATED_WORK.md](docs/RELATED_WORK.md).
+
+![Rate-Change Checker](docs/screenshots/rate_checker.jpg)
 
 **🧮 GST calculator**
 - CGST + SGST (intra-state) or IGST (inter-state), GST-exclusive or GST-inclusive.
@@ -73,7 +84,7 @@ checksum), AI connection test, database statistics, clear chat history.
 | Text-to-speech | `gTTS`, fallback to browser Web Speech API |
 | Data | pandas (summaries, exports) |
 | Config / logging | `python-dotenv`, `logging` with rotating file handler |
-| Testing | pytest + Streamlit `AppTest` (136 tests) |
+| Testing | pytest + Streamlit `AppTest` (245 tests) |
 
 ## Architecture
 
@@ -82,6 +93,7 @@ views/ (Streamlit pages) ──► compliance_assistant/ui (theme, components, c
                                    │
                      container.py  ▼  (composition root, built from Settings/.env)
    services/ ── ai_service ──► gst_calculator   (exact maths)
+                    │      ├─► rate_history     (dated rates + Section 14)
                     │      └─► gst_knowledge    (curated reference)
                     └──────► Gemini API (optional, with fallback)
               ── voice_service ──► SpeechRecognition / gTTS
@@ -107,6 +119,7 @@ AI-Voice-Assistant-Business-Compliance/
 │   ├── services/               # ai, voice, gst_calculator, gst_knowledge,
 │   │                           # reminder, receipt, conversation, business, activity
 │   └── ui/                     # theme tokens/CSS, components, Streamlit context
+├── benchmark/                  # frozen question sets + evaluate.py
 ├── tests/                      # pytest suite (unit + headless UI)
 ├── scripts/                    # init_db.py, seed_demo_data.py
 ├── docs/                       # architecture, database, installation, testing, interview guide
@@ -156,7 +169,7 @@ compliance guide and curated chat answers all keep working.
 .\run_tests.ps1
 ```
 
-136 tests cover GST maths and rounding, validation (incl. GSTIN checksum), database
+245 tests cover date-aware rates, GST maths and rounding, validation (incl. GSTIN checksum), database
 constraints and persistence, reminder/receipt CRUD and search, file-upload security,
 AI routing and fallback (with a fake Gemini), voice error handling, and headless
 rendering of every page. Details: [docs/TESTING.md](docs/TESTING.md).
@@ -171,11 +184,13 @@ rendering of every page. Details: [docs/TESTING.md](docs/TESTING.md).
 
 ## Limitations
 
+- Dated rates cover goods only, one rate change, and dates from 1 Jan 2025; see [related work](docs/RELATED_WORK.md#limits).
 - GST content is general and hand-curated; rules, rates and due dates change by notification.
 - Speech recognition and gTTS require internet; voice recording requires browser microphone permission.
 - Single-user, local app (no authentication) — designed for one business on one machine.
 
 ## Documentation
 
+- [Related work and evaluation](docs/RELATED_WORK.md)
 - [Architecture](docs/ARCHITECTURE.md) · [Database](docs/DATABASE.md) · [Installation](docs/INSTALLATION.md)
 - [Testing](docs/TESTING.md) · [Interview guide](docs/INTERVIEW_GUIDE.md)

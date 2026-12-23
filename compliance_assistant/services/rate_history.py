@@ -103,7 +103,7 @@ def load_rates() -> tuple[RateRecord, ...]:
 
 
 # Everyday names -> the start of the official description(s). An empty tuple
-# means "not in the changed-rates list", which stops a misleading near match
+# means "do not guess", which stops a misleading near match
 # (a washing machine is not a dish washing machine).
 ALIASES: dict[str, tuple[str, ...]] = {
     "ac": ("Air-conditioning machines",), "air conditioner": ("Air-conditioning machines",),
@@ -138,6 +138,9 @@ ALIASES: dict[str, tuple[str, ...]] = {
     "shoe": ("Footwear of sale",), "footwear": ("Footwear of sale",),
     "clothes": ("Articles of apparel",), "shirt": ("Articles of apparel",), "garment": ("Articles of apparel",),
     "tyre": ("New pneumatic tyres", "Tyre for tractors"), "kraft paper": ("Uncoated kraft paper",),
+    "petrol": (), "diesel": (), "lpg": (),
+    # Medicines are split across several lists with different rates.
+    "medicine": (), "drug": (), "tablet": (),
     "electric car": (), "electric vehicle": (), "washing machine": (), "refrigerator": (), "fridge": (), "laptop": (), "computer": (),
     "mobile phone": (), "smartphone": (), "gold": (), "gold jewellery": (),
 }
@@ -178,7 +181,9 @@ def _item_phrases(description: str) -> list[set[str]]:
     words after it describe the use and not the goods.
     """
     phrases = []
-    for part in re.split(r"[,;:()\[\]]|\band\b|\bor\b|\bincluding\b|\bsuch as\b|\blike\b|\bi\.e\.", _without_exclusions(description)):
+    # Drop bracketed text first: "Ultra-High Temperature (UHT) milk" must stay one phrase.
+    text = re.sub(r"\([^()]*\)|\[[^\[\]]*\]", " ", _without_exclusions(description))
+    for part in re.split(r"[,;:]|\band\b|\bor\b|\bincluding\b|\bsuch as\b|\blike\b", text):
         words = set(_words(part))
         if words:
             phrases.append(words)
@@ -445,5 +450,5 @@ def answer_rate_question(question: str) -> RateAnswer | None:
 
 
 def _not_covered() -> RateAnswer:
-    return RateAnswer(Outcome.NOT_COVERED, "That item isn't in the official list of goods whose rate changed on 22 Sep 2025. "
-                      "I can't confirm its rate, so please check its HSN code on cbic-gst.gov.in.")
+    return RateAnswer(Outcome.NOT_COVERED, "I couldn't match that to one item in the official list of goods whose rate changed on "
+                      "22 Sep 2025, so I won't guess a rate. Please check its HSN code on cbic-gst.gov.in.")
