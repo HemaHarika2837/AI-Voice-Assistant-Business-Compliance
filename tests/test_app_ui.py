@@ -18,7 +18,7 @@ from compliance_assistant.ui.context import get_container
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGES = ["views/dashboard.py", "views/assistant.py", "views/calculator.py", "views/compliance_guide.py",
-         "views/reminders.py", "views/receipts.py", "views/settings.py"]
+         "views/reminders.py", "views/receipts.py", "views/settings.py", "views/rate_checker.py"]
 
 
 @pytest.fixture

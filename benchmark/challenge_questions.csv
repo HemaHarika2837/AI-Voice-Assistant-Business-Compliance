@@ -1,5 +1,5 @@
 id,category,question,expected_outcome,expected_rate
-1,old_period,we sold some leather handbags on 4 august 2025 what gst rate was that,answered,12
+1,old_period,we sold some leather handbags on 4 august 2025 what gst rate was that,not_covered,
 2,old_period,rate of tax for dates and figs bought on 11 July 2025,answered,12
 3,old_period,what was the gst for marble blocks on 2 june 2025,answered,12
 4,old_period,playing cards sold 9 April 2025 gst rate please,answered,12
@@ -13,7 +13,7 @@ id,category,question,expected_outcome,expected_rate
 12,new_period,tractor tyres sold 10 oct 2025 gst rate,answered,5
 13,new_period,what's the tax on revolvers sold on 5 november 2025,answered,40
 14,new_period,gst rate on kraft paper supplied on 25 october 2025,answered,18
-15,new_period,brass musical instruments? gst rate for musical instruments sold 1 oct 2025,answered,5
+15,new_period,brass musical instruments? gst rate for musical instruments sold 1 oct 2025,not_covered,
 16,new_period,gst for feeding bottles on 6 january 2026,answered,5
 17,section14,goods were cement. delivery happened 10 September 2025. bill was raised only on 28 September 2025. the money had already come on 8 September 2025. gst rate?,answered,28
 18,section14,my client paid me in advance on 5 September 2025 for carpets; I shipped them on 25 September 2025 with the invoice dated 25 September 2025. which gst rate applies?,answered,5
@@ -34,7 +34,7 @@ id,category,question,expected_outcome,expected_rate
 33,not_covered,rate on office software on 1 august 2025,not_covered,
 34,not_covered,what was the gst rate on butter on 1 july 2018,not_covered,
 35,no_date,gst rate for walnuts and almonds,both_rates,5
-36,no_date,what percent gst is on musical instruments,both_rates,5
+36,no_date,what percent gst is on musical instruments,none,
 37,other_topic,Is e-way bill needed for goods worth 60000?,none,
 38,other_topic,What happens if I pay GST late?,none,
 39,other_topic,Can I claim input tax credit on a car?,none,

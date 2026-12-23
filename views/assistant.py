@@ -20,7 +20,7 @@ SUGGESTIONS = [
     "Who needs to register for GST?",
     "What details must a tax invoice contain?",
     "Calculate 18% GST on 25,000",
-    "When is GSTR-3B usually due?",
+    "What GST rate applied to shampoo sold on 10 August 2025?",
     "Can you file my GST return?",
 ]
 
@@ -59,6 +59,7 @@ if ctrl_clear.button("Clear chat", icon=":material/delete_sweep:", width="stretc
 st.markdown(
     "<div class='cv-row-meta' style='margin:.75rem 0 .25rem'>Answer labels: "
     f"{source_badge('calculator')} deterministic maths · {source_badge('knowledge_base')} hand-curated GST notes "
+    f"· {source_badge('rate_table')} official rates by date "
     f"· {source_badge('ai')} written by Gemini - verify before acting</div>",
     unsafe_allow_html=True,
 )

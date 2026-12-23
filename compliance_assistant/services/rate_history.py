@@ -133,10 +133,12 @@ ALIASES: dict[str, tuple[str, ...]] = {
     "motorbike": ("Motorcycles of engine capacity (including", "Motor cycles of engine capacity exceeding"),
     "bike": ("Motorcycles of engine capacity (including", "Motor cycles of engine capacity exceeding"),
     "car": ("Motor cars and other motor", "Motor vehicles with both spark"),
-    "cigarette": ("Cigars, cheroots",), "tobacco": ("Other manufactured tobacco",), "bidi": ("Bidis",),
+    "cigarette": ("Cigars, cheroots",), "tobacco": ("Other manufactured tobacco",),
+    "pan masala": ("Pan masala",), "gutkha": ("Pan masala",), "bidi": ("Bidis",),
     "shoe": ("Footwear of sale",), "footwear": ("Footwear of sale",),
     "clothes": ("Articles of apparel",), "shirt": ("Articles of apparel",), "garment": ("Articles of apparel",),
-    "washing machine": (), "refrigerator": (), "fridge": (), "laptop": (), "computer": (),
+    "tyre": ("New pneumatic tyres", "Tyre for tractors"), "kraft paper": ("Uncoated kraft paper",),
+    "electric car": (), "electric vehicle": (), "washing machine": (), "refrigerator": (), "fridge": (), "laptop": (), "computer": (),
     "mobile phone": (), "smartphone": (), "gold": (), "gold jewellery": (),
 }
 
@@ -148,7 +150,7 @@ delivered delivery invoice invoiced invoicing bill billed billing paid pay payme
 client we us you your tell about worth rupees rs inr before after change changed reform cut date dated issued issue
 happened then still there made make goods item items product products calculate compute find amount total rupee advance
 money came raised year month same day all other than including etc not whether kind kinds used use such like shop
-purchase purchased bought buy one dispatched shipped slab hsn under law india indian""".split())
+purchase purchased bought buy need use using credit debit note one dispatched shipped slab hsn under law india indian""".split())
 
 
 def _stem(word: str) -> str:
@@ -169,6 +171,22 @@ def _without_exclusions(description: str) -> str:
     return re.sub(r"\b(?:other than|excluding|except)\b[^,;]*", " ", text, flags=re.I)
 
 
+def _item_phrases(description: str) -> list[set[str]]:
+    """Word sets of the items a row actually names, e.g. 'Hair oil, shampoo' -> {hair, oil}, {shampoo}.
+
+    Reading stops at the first purpose clause ("... for medical use"), since
+    words after it describe the use and not the goods.
+    """
+    phrases = []
+    for part in re.split(r"[,;:()\[\]]|\band\b|\bor\b|\bincluding\b|\bsuch as\b|\blike\b|\bi\.e\.", _without_exclusions(description)):
+        words = set(_words(part))
+        if words:
+            phrases.append(words)
+        if re.search(r"\b(?:for|used|parts?)\b", part, re.I):
+            break
+    return phrases
+
+
 @lru_cache(maxsize=1)
 def _index():
     documents = [set(_words(_without_exclusions(r.description))) for r in load_rates()]
@@ -176,7 +194,8 @@ def _index():
     for words in documents:
         for word in words:
             counts[word] = counts.get(word, 0) + 1
-    return documents, {w: math.log(1 + len(documents) / n) for w, n in counts.items()}
+    phrases = [_item_phrases(r.description) for r in load_rates()]
+    return documents, phrases, {w: math.log(1 + len(documents) / n) for w, n in counts.items()}
 
 
 @dataclass(frozen=True)
@@ -190,18 +209,19 @@ def _mentions(text: str, alias: str) -> bool:
 
 
 def match_product(text: str, min_coverage: float = 0.75) -> ProductMatch:
-    """Find the table rows a question is about: aliases first, then TF-IDF overlap."""
+    """Find the table rows a question is about: aliases first, then weighted word overlap."""
     lowered = text.lower()
     query = set(_words(text))
     records = load_rates()
-    documents, idf = _index()
+    documents, phrases, idf = _index()
     unseen = math.log(1 + len(documents))
     total = sum(idf.get(w, unseen) for w in query)
     scored = []
     if total:
-        for record, words in zip(records, documents):
+        for record, words, items in zip(records, documents, phrases):
             overlap = sum(idf[w] for w in query & words)
-            if overlap / total >= min_coverage:
+            # The question must name a whole item: "milk" is not "condensed milk".
+            if overlap / total >= min_coverage and any(item <= query for item in items):
                 # Prefer rows that are mostly about the query over rows that merely mention it.
                 density = overlap / sum(idf[w] for w in words)
                 scored.append((overlap / total + 0.5 * density, record))
@@ -273,6 +293,12 @@ def find_dates(text: str) -> list[FoundDate]:
                 found.append(FoundDate(m.start(), m.end(), date(year, month, day)))
             except ValueError:
                 found.append(FoundDate(m.start(), m.end(), None, f"a valid date instead of “{m.group().strip()}”"))
+    # "billed the same day" repeats the date mentioned just before it.
+    for m in re.finditer(r"\bsame (?:day|date)\b", text, re.I):
+        earlier = [f for f in found if f.end <= m.start()]
+        if earlier:
+            last = max(earlier, key=lambda f: f.start)
+            found.append(FoundDate(m.start(), m.end(), last.value, last.problem))
     return sorted(found, key=lambda f: f.start)
 
 
@@ -351,7 +377,7 @@ def answer_rate_question(question: str) -> RateAnswer | None:
 
     records = match.records
     if any(r.status == "deferred" for r in records):
-        return RateAnswer(Outcome.NOT_COVERED, "Tobacco products did **not** move to their new rate on 22 Sep 2025. "
+        return RateAnswer(Outcome.NOT_COVERED, "Pan masala and tobacco products did **not** move to their new rate on 22 Sep 2025. "
                           "Their date was left to a separate notification, so I can't give a dated rate. "
                           "Check the current notification on cbic-gst.gov.in.", options=list(records))
     if any(r.value_dependent for r in records):

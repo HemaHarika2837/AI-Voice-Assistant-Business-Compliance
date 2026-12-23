@@ -39,6 +39,7 @@ pages = {
     ],
     "GST Tools": [
         st.Page("views/calculator.py", title="GST Calculator", icon=":material/calculate:"),
+        st.Page("views/rate_checker.py", title="Rate-Change Checker", icon=":material/history:"),
         st.Page("views/compliance_guide.py", title="Compliance Guide", icon=":material/menu_book:"),
     ],
     "Records": [

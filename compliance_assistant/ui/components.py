@@ -14,6 +14,7 @@ _SOURCE_PILL = {
     ReplySource.AI.value: ("cv-pill-ai", "✨ AI-generated"),
     ReplySource.KNOWLEDGE_BASE.value: ("cv-pill-kb", "📘 Curated reference"),
     ReplySource.CALCULATOR.value: ("cv-pill-calc", "🧮 Exact calculation"),
+    ReplySource.RATE_TABLE.value: ("cv-pill-kb", "📅 Dated rate table"),
     ReplySource.FALLBACK.value: ("cv-pill-help", "💡 Assistant help"),
 }
 

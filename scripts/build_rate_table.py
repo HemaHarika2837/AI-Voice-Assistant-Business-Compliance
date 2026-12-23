@@ -5,7 +5,7 @@ Council", 3 Sep 2025 (PRID 2163555), Annexure I (goods).
 
 Usage:  python scripts/build_rate_table.py path/to/saved_release.html
 
-Only rows with one unambiguous "From" and "To" rate are kept. Rows whose HSN is
+Only rows with one unambiguous "From" and "To" rate are kept. Rows that are
 starred in the release (pan masala, tobacco) did not change on 22 Sep 2025, so
 they are stored as "deferred" and the app refuses to quote a dated rate for them.
 """
@@ -79,7 +79,7 @@ def extract(html: str) -> list[dict[str, str]]:
         records.append({
             "hsn": hsn.strip("* "), "description": description.strip("* "),
             "old_rate": old_rate, "new_rate": new_rate,
-            "status": "deferred" if "*" in hsn else "changed",
+            "status": "deferred" if "*" in hsn or "*" in description else "changed",
         })
     return records
 
