@@ -27,7 +27,7 @@ and organise **expense receipts** — built with Python, Streamlit, SQLite and G
   quota limits or network failures, with a clear notice.
 - Persistent conversation history (restored after restart), new/clear conversation.
 
-**📅 Date-aware GST rates** (the part existing assistants miss)
+**📅 Date-aware GST rates** (a gap I found in existing tools)
 - GST rates changed on 22 Sep 2025. Ask *"TV: advance received 12 Sep 2025, invoice dated
   14 Sep 2025, delivered 28 Sep 2025. Which rate applies?"* and it applies Section 14 of the
   CGST Act: **28%**, not today's 18%.
@@ -132,7 +132,7 @@ AI-Voice-Assistant-Business-Compliance/
 ## Quick start (Windows PowerShell)
 
 ```powershell
-git clone https://github.com/<your-username>/AI-Voice-Assistant-Business-Compliance.git
+git clone https://github.com/HemaHarika2837/AI-Voice-Assistant-Business-Compliance.git
 cd AI-Voice-Assistant-Business-Compliance
 py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt

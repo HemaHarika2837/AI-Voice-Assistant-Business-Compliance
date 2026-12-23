@@ -5,7 +5,7 @@ Tested on Windows 11 with **Python 3.11**. Python 3.10–3.13 should also work.
 ## 1. Get the code
 
 ```powershell
-git clone https://github.com/<your-username>/AI-Voice-Assistant-Business-Compliance.git
+git clone https://github.com/HemaHarika2837/AI-Voice-Assistant-Business-Compliance.git
 cd AI-Voice-Assistant-Business-Compliance
 ```
 
