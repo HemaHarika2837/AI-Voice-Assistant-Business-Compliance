@@ -1,6 +1,6 @@
 # Interview Guide
 
-How to explain ComplyVoice in a technical interview.
+How to explain TaxTempo in a technical interview.
 
 ## How to open (30 seconds)
 

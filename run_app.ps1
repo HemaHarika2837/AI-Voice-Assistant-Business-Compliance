@@ -1,4 +1,4 @@
-# Launch ComplyVoice using the project's virtual environment.
+# Launch TaxTempo using the project's virtual environment.
 # Usage:  .\run_app.ps1
 # Clears PYTHONPATH for this process only, so packages from another Python
 # installation cannot leak into the venv.

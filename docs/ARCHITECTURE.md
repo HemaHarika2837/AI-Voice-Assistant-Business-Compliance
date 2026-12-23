@@ -1,6 +1,6 @@
 # Architecture
 
-ComplyVoice is a layered Streamlit application. The UI never talks to SQLite
+TaxTempo is a layered Streamlit application. The UI never talks to SQLite
 or external APIs directly; it calls **services**, which own validation,
 business rules and persistence.
 

@@ -1,4 +1,4 @@
-# ComplyVoice — AI Voice Assistant for Business Compliance
+# TaxTempo — Date-Aware GST Voice Assistant
 
 A voice- and text-driven assistant that helps small businesses in India understand
 **GST compliance**, calculate **CGST / SGST / IGST** exactly, track **filing reminders**
@@ -106,7 +106,7 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the request flow and design
 and [docs/DATABASE.md](docs/DATABASE.md) for the schema.
 
 ```
-AI-Voice-Assistant-Business-Compliance/
+TaxTempo/
 ├── app.py                      # entry point: page config, theme, navigation
 ├── views/                      # one file per page
 ├── compliance_assistant/
@@ -132,8 +132,8 @@ AI-Voice-Assistant-Business-Compliance/
 ## Quick start (Windows PowerShell)
 
 ```powershell
-git clone https://github.com/HemaHarika2837/AI-Voice-Assistant-Business-Compliance.git
-cd AI-Voice-Assistant-Business-Compliance
+git clone https://github.com/HemaHarika2837/TaxTempo.git
+cd TaxTempo
 py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 Copy-Item .env.example .env          # optionally add GEMINI_API_KEY

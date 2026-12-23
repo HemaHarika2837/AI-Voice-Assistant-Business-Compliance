@@ -31,7 +31,7 @@ logger = logging.getLogger(__name__)
 MAX_QUESTION_CHARS = 1000
 HISTORY_TURNS = 6  # previous messages sent to the model for context
 
-SYSTEM_PROMPT = """You are ComplyVoice, a friendly GST compliance assistant for small businesses in India.
+SYSTEM_PROMPT = """You are TaxTempo, a friendly GST compliance assistant for small businesses in India.
 
 Rules you must follow:
 - Explain GST concepts clearly in plain English for non-experts. Keep answers under 180 words; use short bullet points.

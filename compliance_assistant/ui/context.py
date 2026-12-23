@@ -8,7 +8,7 @@ from ..config import get_settings
 from ..container import AppContainer, build_container
 
 
-@st.cache_resource(show_spinner="Starting ComplyVoice…")
+@st.cache_resource(show_spinner="Starting TaxTempo…")
 def get_container() -> AppContainer:
     return build_container(get_settings())
 

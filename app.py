@@ -1,4 +1,4 @@
-"""ComplyVoice - AI Voice Assistant for Business Compliance.
+"""TaxTempo - Date-Aware GST Voice Assistant.
 
 Entry point: ``streamlit run app.py``
 
